@@ -1,34 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — StyleLens</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.65; color: #1e293b; }
-    h1, h2 { color: #0f172a; }
-    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 36px 40px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    h1 { margin-top: 0; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 18px; color: #1e293b; }
+    .meta { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+    ul { padding-left: 20px; }
     li { margin-bottom: 8px; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .highlight {
+      background: #eef2ff;
+      border-left: 4px solid #4f46e5;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 18px 0;
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy — StyleLens — CSS Inspector, Tailwind &amp; SVG Downloader</h1>
-  <p><strong>Effective Date:</strong> December 15, 2026</p>
+  <main>
+    <h1>Privacy Policy for StyleLens</h1>
+    <p class="meta">Effective Date: December 15, 2026 · Extension: StyleLens — CSS Inspector, Tailwind &amp; SVG Downloader</p>
 
-  <h2>1. 100% Local Processing &amp; Zero Data Collection</h2>
-  <p>StyleLens runs 100% locally in your browser. We collect zero browsing history, zero URLs, zero DOM content, and zero analytics or telemetry. StyleLens injects zero advertisements and zero popups into any webpage.</p>
+    <div class="highlight">
+      <strong>In short:</strong> Page inspection and asset exports run locally in your browser after you explicitly agree and activate StyleLens. Page content and URLs are not sent to StyleLens or to our servers. An optional Pro license check sends your entered license key to Gumroad only after you agree and click Activate.
+    </div>
 
-  <h2>2. Extension Permissions</h2>
-  <ul>
-    <li><code>activeTab</code> and <code>scripting</code>: Used strictly on demand only when you click the extension icon or press the toggle shortcut to inspect the active tab, extract styles/colors/fonts, or export SVGs locally.</li>
-    <li><code>storage</code>: Used exclusively to store your local Pro license status and extension preferences in <code>chrome.storage.local</code>.</li>
-    <li><code>https://api.gumroad.com/*</code>: Used exclusively when you explicitly submit a Gumroad license key and click Activate Pro, sending only the license key to <code>https://api.gumroad.com/v2/licenses/verify</code> to verify your purchase.</li>
-  </ul>
+    <h2>1. Page data processed locally</h2>
+    <p>
+      When you explicitly activate the inspector on the current tab, StyleLens reads the tab's DOM-derived element information, computed CSS styles, colors, fonts, inline SVG markup, and image references to provide the inspection and export features you requested. This processing happens locally in the browser. StyleLens does not upload page content, visited URLs, browsing history, screenshots, or extracted assets to us or to Gumroad. Page analysis results are not saved to extension storage.
+    </p>
 
-  <h2>3. Third-Party Sharing</h2>
-  <p>We do not sell, rent, or share any user data with third parties. Aside from explicit license verification requests to Gumroad initiated by you, StyleLens makes no external network requests.</p>
+    <h2>2. Optional Gumroad license verification</h2>
+    <p>
+      If you enter a Gumroad license key, check the verification consent box, and click Activate, StyleLens sends the license key and the configured Gumroad product identifier to https://api.gumroad.com/v2/licenses/verify over HTTPS. The request is used only to verify the optional Pro entitlement; the extension does not include page content or browsing information in this request.
+    </p>
+    <p>
+      Gumroad may return purchase details, including the purchase email and license status. StyleLens stores the license key, returned email, Pro status, verification mode, and verification time in chrome.storage.local on your device so Pro access can persist. This information remains local to your browser and is removed when you deactivate the license in StyleLens. Gumroad separately processes payments and purchase records under its own privacy policy.
+    </p>
 
-  <h2>4. Contact</h2>
-  <p>If you have any questions about this Privacy Policy, please contact: <a href="mailto:yuanyuanyang112@gmail.com">yuanyuanyang112@gmail.com</a></p>
+    <h2>3. Permissions</h2>
+    <ul>
+      <li>activeTab and scripting: Used on demand after you agree and activate the inspector, only on the current tab, to inspect styles and assets.</li>
+      <li>storage: Used to remember your local inspection consent, optional Pro license state, and simple local usage counters (number of free SVG saves today, number of CSS copies, and whether the one-time rating reminder was shown) in chrome.storage.local. These counters never leave your device.</li>
+      <li>https://api.gumroad.com/*: Used only for the license verification request described above after you enter a key and consent.</li>
+    </ul>
+
+    <h2>4. Analytics, advertising, and remote code</h2>
+    <p>
+      StyleLens does not include analytics, telemetry, ad networks, or remotely hosted executable code. We do not sell user data. Gumroad is the only third party contacted by the extension, and only for a license verification that you initiate.
+    </p>
+
+    <h2>5. Uninstall feedback page</h2>
+    <p>
+      When you remove StyleLens, Chrome opens a static feedback page on GitHub Pages (https://yuanyuanyang112-dev.github.io/stylelens-privacy/uninstall.html). The extension sends no data with this page. Any feedback you choose to give is sent only if you click an email link yourself.
+    </p>
+
+    <h2>6. Your choices and contact</h2>
+    <p>
+      You may withdraw page-inspection consent by unchecking the consent box in the StyleLens popup. You may remove locally stored license information with Deactivate License. For questions about this policy or StyleLens, contact <a href="mailto:yuanyuanyang112@gmail.com">yuanyuanyang112@gmail.com</a>.
+    </p>
+  </main>
 </body>
 </html>
